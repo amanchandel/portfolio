@@ -72,7 +72,7 @@
     animation:ping 2.2s var(--ease) infinite}
   @keyframes ping{0%{transform:scale(.55);opacity:1}80%,100%{transform:scale(1.25);opacity:0}}
 
-  .hero h1{font-size:clamp(3.4rem,7.5vw,5.3rem);font-weight:700;letter-spacing:-.034em;line-height:1.02;margin-top:1.4rem}
+  .hero h1{font-size:clamp(2.7rem,5.8vw,4.7rem);font-weight:700;letter-spacing:-.034em;line-height:1.08;margin-top:1.4rem;padding-bottom:.12em;max-width:100%;overflow:visible}
   .h1-sub{display:block;font-family:"Caveat",cursive;font-weight:700;font-size:clamp(2.5rem,5.5vw,3.6rem);
     letter-spacing:0;line-height:1.05;margin-top:.1rem;transform:rotate(-1.6deg);transform-origin:left center;
     background:var(--sunrise);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -403,3 +403,13 @@
     .statement .w{opacity:1!important}
     .place img{height:100%}
   }
+
+  /* Om Mani Padme Hum prayer flag — replaces hero pill only */
+  .prayer-flag{display:block;width:min(360px,88%);margin:-1.1rem 0 -.4rem -0.6rem;perspective:700px;transform-origin:50% 0}
+  .prayer-flag img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(29,29,31,.22));transform-origin:50% 0;will-change:transform}
+  .prayer-flag.play img{animation:flagDrop 1.15s var(--spring) both,flagWind 4.8s ease-in-out 1.15s infinite}
+  @keyframes flagDrop{0%{opacity:0;transform:translateY(-26px) rotateX(-28deg) rotateZ(-2deg)}60%{opacity:1;transform:translateY(4px) rotateX(10deg) rotateZ(1deg)}100%{opacity:1;transform:translateY(0) rotateX(0) rotateZ(0)}}
+  @keyframes flagWind{0%,100%{transform:rotateX(2deg) rotateY(-2deg) rotateZ(-.5deg) translateY(0)}30%{transform:rotateX(-4deg) rotateY(3deg) rotateZ(.7deg) translateY(-3px)}55%{transform:rotateX(5deg) rotateY(-1deg) rotateZ(-.2deg) translateY(1px)}78%{transform:rotateX(-2deg) rotateY(2deg) rotateZ(.5deg) translateY(-2px)}}
+  @media(max-width:900px){.prayer-flag{margin:-1rem auto -.3rem}}
+  @media(max-width:640px){.prayer-flag{width:min(320px,92%)}}
+  @media(prefers-reduced-motion:reduce){.prayer-flag.play img{animation:none}}

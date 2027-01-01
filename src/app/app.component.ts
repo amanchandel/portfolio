@@ -104,6 +104,27 @@ export class AppComponent implements AfterViewInit {
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* prayer flag: entrance on load, replay when scrolling back to top */
+  var prayerFlag = document.getElementById("prayerFlag");
+  if(prayerFlag && !reduced){
+    var playFlag = function(){
+      prayerFlag.classList.remove("play");
+      void prayerFlag.offsetWidth;
+      prayerFlag.classList.add("play");
+    };
+    playFlag();
+    if("IntersectionObserver" in window){
+      var flagSeen = false;
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting && !flagSeen){ flagSeen = true; }
+          else if(e.isIntersecting && flagSeen){ playFlag(); }
+          else if(!e.isIntersecting){ flagSeen = true; }
+        });
+      }, {threshold:0.35}).observe(prayerFlag);
+    }
+  }
+
   /* hero stat counters */
   document.querySelectorAll<HTMLElement>("[data-count]").forEach(function(el){
     var target = parseInt(el.getAttribute("data-count") || "0", 10);
