@@ -1,1 +1,44 @@
-/* hero styles are in src/styles.css (global design system) */
+
+:host{display:block}
+.hb{position:relative;overflow:hidden;background:#0b1220;color:#fff;font-family:Poppins,sans-serif}
+.hb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 22%}
+.hb-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,22,.92) 0%,rgba(5,10,22,.78) 38%,rgba(5,10,22,.28) 62%,rgba(5,10,22,.05) 82%),linear-gradient(0deg,rgba(5,10,22,.72),transparent 42%)}
+.hb-inner{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:2rem 2rem 2.2rem;min-height:min(920px,100svh);display:flex;flex-direction:column}
+.hb-top{display:flex;justify-content:space-between;gap:1rem;font-weight:800;letter-spacing:.04em;font-size:.95rem}
+.hb-brand{border-bottom:4px solid;border-image:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6) 1;padding-bottom:.35rem}
+.hb-est{font-weight:500;letter-spacing:.12em;font-size:.8rem;opacity:.92}
+.hb-copy{margin-top:auto;max-width:760px;padding-top:5rem}
+.hb-pill{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.55rem 1.1rem;font-size:.8rem;font-weight:600;letter-spacing:.14em;background:rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+.hb-pill i{width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.hb h1{font-family:Fraunces,Georgia,serif;font-size:clamp(3.2rem,8.5vw,7.2rem);line-height:.98;font-weight:800;letter-spacing:.01em;margin:1.2rem 0 .2rem;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.hb h1 span{display:block;font-style:italic;font-weight:600;font-size:clamp(2rem,4.6vw,3.9rem);color:#fbbf24;margin-top:.35rem}
+.hb-tag{font-size:clamp(1.25rem,2.6vw,2rem);font-weight:700;margin:1.1rem 0 .5rem}
+.hb-bio{font-size:1rem;line-height:1.65;max-width:34rem;opacity:.94;margin:0}
+.hb-roles{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:1.1rem 0}
+.hb-roles li{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.45rem .95rem;font-size:.9rem;background:rgba(0,0,0,.28)}
+.hb-roles li::before{content:"●";color:#f59e0b;font-size:.55rem;margin-right:.5rem;vertical-align:middle}
+.hb-follow{display:inline-flex;align-items:center;gap:1rem;color:#fff;text-decoration:none;border:2px solid #ec4899;border-radius:999px;padding:.65rem .8rem .65rem .7rem;background:rgba(0,0,0,.45);box-shadow:0 0 24px rgba(236,72,153,.35);transition:transform .25s}
+.hb-follow:hover{transform:translateY(-2px)}
+.hb-ig{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6)}
+.hb-ig svg{width:26px;height:26px}
+.hb-follow-text{display:flex;flex-direction:column;line-height:1.15}
+.hb-follow-text small{color:#fbbf24;font-size:.65rem;font-weight:700;letter-spacing:.16em}
+.hb-follow-text b{font-family:Fraunces,Georgia,serif;font-size:1.45rem}
+.hb-arrow{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fbbf24;color:#111;font-size:1.3rem;font-weight:800}
+.hb-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+.hb-stat{display:flex;gap:.9rem;align-items:center;background:rgba(8,12,24,.72);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:1rem 1.1rem;backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.hb-stat::before{content:"";position:absolute;top:0;left:0;right:45%;height:3px;background:#f59e0b}
+.hb-stat.s2::before{background:#10b981}.hb-stat.s3::before{background:#ec4899}.hb-stat.s4::before{background:#8b5cf6}
+.hb-ic{font-size:1.35rem;border:1.5px solid rgba(255,255,255,.35);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;flex:none}
+.hb-stat b{display:block;font-size:1.9rem;line-height:1}
+.hb-stat div span{font-size:.92rem;opacity:.92}
+@media(max-width:760px){
+ .hb-bg{object-position:68% 12%}
+ .hb-shade{background:linear-gradient(0deg,rgba(5,10,22,.94) 8%,rgba(5,10,22,.62) 48%,rgba(5,10,22,.08) 78%)}
+ .hb-inner{padding:1.2rem 1.1rem 1.4rem;min-height:100svh}
+ .hb-est{display:none}.hb-copy{padding-top:42svh}
+ .hb-stats{grid-template-columns:1fr 1fr;gap:.7rem}
+ .hb-stat{padding:.8rem}.hb-stat b{font-size:1.45rem}.hb-ic{width:38px;height:38px;font-size:1.05rem}
+ .hb-follow-text b{font-size:1.15rem}
+}
+@media(prefers-reduced-motion:reduce){.hb-follow{transition:none}}
